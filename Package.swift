@@ -20,6 +20,7 @@ let package = Package(
                 "Model/MASShortcutTests.m",
                 "Monitoring/MASHotKeyTests.m",
                 "Monitoring/MASShortcutMonitorTests.m",
+                "UI/MASShortcutViewTests.m",
                 "User Defaults Storage/MASDictionaryTransformerTests.m",
                 "User Defaults Storage/MASShortcutBinderTests.m",
                 "Info.plist",
