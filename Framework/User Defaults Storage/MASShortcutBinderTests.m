@@ -8,6 +8,11 @@ static NSString *const SampleDefaultsKey = @"sampleShortcut";
 
 @implementation MASShortcutBinderTests
 
+- (id) storedValueForShortcut: (MASShortcut*) shortcut
+{
+    return [[NSValueTransformer valueTransformerForName:MASDictionaryTransformerName] reverseTransformedValue:shortcut];
+}
+
 - (void) setUp
 {
     [super setUp];
@@ -29,7 +34,7 @@ static NSString *const SampleDefaultsKey = @"sampleShortcut";
 - (void) testInitialValueReading
 {
     MASShortcut *shortcut = [MASShortcut shortcutWithKeyCode:1 modifierFlags:1];
-    [_defaults setObject:[NSKeyedArchiver archivedDataWithRootObject:shortcut requiringSecureCoding:NO error:NULL] forKey:SampleDefaultsKey];
+    [_defaults setObject:[self storedValueForShortcut:shortcut] forKey:SampleDefaultsKey];
     [_binder bindShortcutWithDefaultsKey:SampleDefaultsKey toAction:^{}];
     XCTAssertTrue([_monitor isShortcutRegistered:shortcut],
         @"Pass the initial shortcut from defaults to shortcut monitor.");
@@ -39,7 +44,7 @@ static NSString *const SampleDefaultsKey = @"sampleShortcut";
 {
     MASShortcut *shortcut = [MASShortcut shortcutWithKeyCode:1 modifierFlags:1];
     [_binder bindShortcutWithDefaultsKey:SampleDefaultsKey toAction:^{}];
-    [_defaults setObject:[NSKeyedArchiver archivedDataWithRootObject:shortcut requiringSecureCoding:NO error:NULL] forKey:SampleDefaultsKey];
+    [_defaults setObject:[self storedValueForShortcut:shortcut] forKey:SampleDefaultsKey];
     XCTAssertTrue([_monitor isShortcutRegistered:shortcut],
         @"Pass the shortcut from defaults to shortcut monitor after defaults change.");
 }
@@ -48,7 +53,7 @@ static NSString *const SampleDefaultsKey = @"sampleShortcut";
 {
     MASShortcut *shortcut = [MASShortcut shortcutWithKeyCode:1 modifierFlags:1];
     [_binder bindShortcutWithDefaultsKey:SampleDefaultsKey toAction:^{}];
-    [_defaults setObject:[NSKeyedArchiver archivedDataWithRootObject:shortcut requiringSecureCoding:NO error:NULL] forKey:SampleDefaultsKey];
+    [_defaults setObject:[self storedValueForShortcut:shortcut] forKey:SampleDefaultsKey];
     [_defaults removeObjectForKey:SampleDefaultsKey];
     XCTAssertFalse([_monitor isShortcutRegistered:shortcut],
         @"Unregister shortcut from monitor after value is cleared from defaults.");
@@ -58,7 +63,7 @@ static NSString *const SampleDefaultsKey = @"sampleShortcut";
 {
     MASShortcut *shortcut = [MASShortcut shortcutWithKeyCode:1 modifierFlags:1];
     [_binder bindShortcutWithDefaultsKey:SampleDefaultsKey toAction:^{}];
-    [_defaults setObject:[NSKeyedArchiver archivedDataWithRootObject:shortcut requiringSecureCoding:NO error:NULL] forKey:SampleDefaultsKey];
+    [_defaults setObject:[self storedValueForShortcut:shortcut] forKey:SampleDefaultsKey];
     [_binder breakBindingWithDefaultsKey:SampleDefaultsKey];
     XCTAssertFalse([_monitor isShortcutRegistered:shortcut],
         @"Unregister shortcut from monitor after binding was removed.");
@@ -67,7 +72,7 @@ static NSString *const SampleDefaultsKey = @"sampleShortcut";
 - (void) testRebinding
 {
     MASShortcut *shortcut = [MASShortcut shortcutWithKeyCode:1 modifierFlags:1];
-    [_defaults setObject:[NSKeyedArchiver archivedDataWithRootObject:shortcut requiringSecureCoding:NO error:NULL] forKey:SampleDefaultsKey];
+    [_defaults setObject:[self storedValueForShortcut:shortcut] forKey:SampleDefaultsKey];
     [_binder bindShortcutWithDefaultsKey:SampleDefaultsKey toAction:^{}];
     [_binder breakBindingWithDefaultsKey:SampleDefaultsKey];
     [_binder bindShortcutWithDefaultsKey:SampleDefaultsKey toAction:^{}];

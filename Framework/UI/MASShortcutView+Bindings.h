@@ -11,7 +11,7 @@
  Setting the `associatedUserDefaultsKey` binds the view’s shortcut value
  to the given user defaults key. You can supply a value transformer to convert
  values between user defaults and `MASShortcut`. If you don’t supply
- a transformer, the `NSUnarchiveFromDataTransformerName` will be used
+ a transformer, the `MASDictionaryTransformerName` will be used
  automatically.
 
  Set `associatedUserDefaultsKey` to `nil` to disconnect the binding.
