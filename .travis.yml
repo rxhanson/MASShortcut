@@ -1,3 +1,0 @@
-language: objective-c
-script:
-    - xcodebuild -scheme MASShortcut build test
