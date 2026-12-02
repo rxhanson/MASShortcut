@@ -442,8 +442,8 @@ void *kUserDataHint = &kUserDataHint;
             // Create a shortcut from the event
             MASShortcut *shortcut = [MASShortcut shortcutWithEvent:event];
 
-            // Tab key must pass through.
-            if (shortcut.keyCode == kVK_Tab){
+            // Plain Tab and Shift-Tab must pass through for focus navigation.
+            if (shortcut.keyCode == kVK_Tab && (shortcut.modifierFlags & ~NSEventModifierFlagShift) == 0){
                 return event;
             }
 
