@@ -10,7 +10,7 @@ static const CGFloat MASButtonFontSize = 11;
 
 #pragma mark -
 
-@interface MASShortcutView () // Private accessors
+@interface MASShortcutView () <NSViewToolTipOwner> // Private accessors
 
 @property (nonatomic, getter = isHinting) BOOL hinting;
 @property (nonatomic, copy) NSString *shortcutPlaceholder;
