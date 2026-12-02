@@ -16,19 +16,10 @@ lane :release do |options|
     stamp_changelog(section_identifier: version_number)
     git_add(path: 'CHANGELOG.md')
 
-    # Update CocoaPods version
-    version_bump_podspec(path: "MASShortcut.podspec", bump_type: release_type)
-    git_add(path: 'MASShortcut.podspec')
-
     # Commit and tag the release
     commit_version_bump(
         message: "Release #{version_number}",
         xcodeproj: "MASShortcut.xcodeproj",
         force: true)
     add_git_tag(tag: version_number)
-end
-
-desc "Push podspec to CocoaPods trunk"
-lane :trunk do |options|
-    pod_push
 end

@@ -27,10 +27,6 @@ bundle exec fastlane release type:minor
 bundle exec fastlane release type:major
 ```
 
-After pushing the release including tags (`git push --follow-tags`), don’t forget to publish the release in CocoaPods:
-
-```bash
-bundle exec fastlane trunk
-```
+After the release is done, push it including tags (`git push --follow-tags`).
 
 That’s it. Go have a beer or a cup of tea to celebrate.
